@@ -1,0 +1,4 @@
+/* Hides the Properties panel only in notes with `cssclasses: hide-properties`. */
+.hide-properties .metadata-container {
+  display: none !important;
+}

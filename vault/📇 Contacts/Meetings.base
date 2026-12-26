@@ -1,0 +1,31 @@
+filters:
+  and:
+    - file.inFolder("📇 Contacts/📞 Meetings")
+properties:
+  file.name:
+    displayName: Meeting
+  note.created:
+    displayName: Date
+  note.people:
+    displayName: People
+views:
+  - type: table
+    name: All meetings
+    order:
+      - file.name
+      - created
+      - people
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Person
+    filters:
+      and:
+        - list(people).contains(this)
+    order:
+      - file.name
+      - created
+    sort:
+      - property: created
+        direction: DESC

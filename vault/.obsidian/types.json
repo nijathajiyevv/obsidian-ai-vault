@@ -1,0 +1,10 @@
+{
+  "types": {
+    "created": "date",
+    "first_contact": "date",
+    "last_contact": "date",
+    "publish_date": "date",
+    "people": "multitext",
+    "related": "multitext"
+  }
+}

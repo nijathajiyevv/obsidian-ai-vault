@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Save link to vault",
+  "behavior": "create",
+  "noteNameFormat": "🔗 {{title|safe_name}}",
+  "path": "💡 Ideas & Links/🗂️ Notes",
+  "noteContentFormat": "{{description}}",
+  "properties": [
+    { "name": "title", "value": "🔗 {{title|safe_name}}", "type": "text" },
+    { "name": "type", "value": "link", "type": "text" },
+    { "name": "format", "value": "article", "type": "text" },
+    { "name": "category", "value": "", "type": "text" },
+    { "name": "url", "value": "{{url}}", "type": "text" },
+    { "name": "created", "value": "{{date|date:\"YYYY-MM-DD\"}}", "type": "date" },
+    { "name": "status", "value": "New", "type": "text" },
+    { "name": "tags", "value": "links", "type": "multitext" },
+    { "name": "related", "value": "[[Ideas & Links.base]]", "type": "multitext" }
+  ],
+  "triggers": [],
+  "context": ""
+}

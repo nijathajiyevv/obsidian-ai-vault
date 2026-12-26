@@ -1,0 +1,11 @@
+{
+  "required_fields": ["title", "type", "created", "status", "tags", "related"],
+  "types": ["article", "book", "link", "goal", "person", "organization", "document", "decision", "meeting", "email", "hub"],
+  "statuses": ["New", "In progress", "Done", "Archived"],
+  "ignore_files": ["CLAUDE.md"],
+  "plain_name_folders": ["Setting", "_attachments"],
+  "index": "Setting/index.md",
+  "log": "Setting/log.md",
+  "indexed_folders": ["💡 Ideas & Links/🗂️ Notes"],
+  "max_file_mb": 5
+}

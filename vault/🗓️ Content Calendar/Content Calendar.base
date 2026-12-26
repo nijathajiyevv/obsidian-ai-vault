@@ -1,0 +1,35 @@
+filters:
+  and:
+    - file.inFolder("🗓️ Content Calendar/🎬 Posts")
+properties:
+  file.name:
+    displayName: Title
+  note.publish_date:
+    displayName: Date
+  note.content_type:
+    displayName: Type
+  note.stage:
+    displayName: Stage
+  note.topic:
+    displayName: Topic
+views:
+  - type: table
+    name: By date
+    order:
+      - file.name
+      - publish_date
+      - content_type
+      - stage
+      - topic
+    sort:
+      - property: publish_date
+        direction: ASC
+  - type: cards
+    name: Board
+    groupBy:
+      property: stage
+      direction: ASC
+    order:
+      - file.name
+      - publish_date
+      - content_type

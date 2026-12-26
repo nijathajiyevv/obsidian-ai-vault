@@ -1,0 +1,44 @@
+filters:
+  and:
+    - file.inFolder("📇 Contacts/👥 People")
+formulas:
+  days_quiet: (today() - date(last_contact)).days
+properties:
+  file.name:
+    displayName: Person
+  note.organization:
+    displayName: Organization
+  note.stage:
+    displayName: Stage
+  note.last_contact:
+    displayName: Last contact
+  formula.days_quiet:
+    displayName: Days quiet
+views:
+  - type: table
+    name: All people
+    order:
+      - file.name
+      - organization
+      - stage
+      - last_contact
+      - formula.days_quiet
+  - type: table
+    name: Quiet for 14 days
+    filters:
+      and:
+        - formula.days_quiet > 14
+        - stage != "4 Closed"
+    order:
+      - file.name
+      - stage
+      - formula.days_quiet
+  - type: cards
+    name: Pipeline
+    groupBy:
+      property: stage
+      direction: ASC
+    order:
+      - file.name
+      - organization
+      - last_contact

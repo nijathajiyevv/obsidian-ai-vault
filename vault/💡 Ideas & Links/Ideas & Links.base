@@ -1,0 +1,62 @@
+filters:
+  and:
+    - file.inFolder("💡 Ideas & Links/🗂️ Notes")
+properties:
+  file.name:
+    displayName: Title
+  note.format:
+    displayName: Format
+  note.category:
+    displayName: Category
+  note.status:
+    displayName: Status
+  note.url:
+    displayName: URL
+  note.created:
+    displayName: Added
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - format
+      - category
+      - status
+      - url
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: Ideas
+    filters:
+      and:
+        - format == "idea"
+    order:
+      - file.name
+      - category
+      - status
+      - created
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: To read or watch
+    filters:
+      and:
+        - type == "link"
+        - status == "New"
+    order:
+      - file.name
+      - format
+      - url
+      - created
+  - type: cards
+    name: Board
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - format
+      - category
